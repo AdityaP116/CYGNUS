@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00E5FF;
+  --color-secondary: #8A2BE2;
+  --color-cyber-dark: #050505;
+  --font-orbitron: var(--font-orbitron), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --primary: #00E5FF;
+  --secondary: #8A2BE2;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+}
+
+/* Hide scrollbars but keep functionality if needed */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #111;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 229, 255, 0.1);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* Glassmorphism utility */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glassmorphism-primary {
+  background: rgba(0, 229, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+.glassmorphism-secondary {
+  background: rgba(138, 43, 226, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(138, 43, 226, 0.15);
+}
+
+/* Neon glow utilities */
+.glow-primary {
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.glow-secondary {
+  text-shadow: 0 0 8px rgba(138, 43, 226, 0.6), 0 0 20px rgba(138, 43, 226, 0.3);
+}
+
+.glow-border-primary {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.15), inset 0 0 10px rgba(0, 229, 255, 0.05);
+}
+
+.glow-border-secondary {
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.15), inset 0 0 10px rgba(138, 43, 226, 0.05);
+}
+
+/* Futuristic grid background */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+}
+
+/* Cyber corner cuts */
+.clip-cyber {
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+}
+
+.clip-cyber-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+/* Dynamic glow text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #00E5FF 0%, #8A2BE2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Timeline specific styles */
+.timeline-dot-glow {
+  box-shadow: 0 0 15px #00E5FF, 0 0 30px #00E5FF;
+}
+
+/* Custom button animation lines */
+.btn-cyber-line {
+  position: absolute;
+  background: var(--primary);
+  transition: all 0.3s ease;
+}
+
+/* Font utility classes */
+.font-orbitron {
+  font-family: var(--font-orbitron), "Orbitron", sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), "Inter", sans-serif;
+}
+
+.font-mono {
+  font-family: ui-monospace, "SF Mono", "Roboto Mono", "Fira Code", monospace;
+}
+
+/* Blinking cursor animation for Terminal */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Shine sweep animation for CTA buttons */
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-shine {
+  animation: shine 0.6s ease-in-out;
+}
+
+/* ── Accessibility ─────────────────────────────────── */
+/* Respect OS-level "reduce motion" preference (WCAG 2.2 §2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-blink,
+  .animate-shine,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* ── Focus Visible Baseline ────────────────────────── */
+/* Ensure keyboard-focus rings are always visible across browsers */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
